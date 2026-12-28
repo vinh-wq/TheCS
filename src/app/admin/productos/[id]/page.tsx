@@ -42,8 +42,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
             <label>Enlace a la foto (opcional)<input name="imageUrl" type="url" placeholder="https://" defaultValue={p?.imageUrl ?? ''} /></label>
           </div>
           <div className="pair">
-            <label>Color de la prenda<input name="color" type="color" defaultValue={p?.color ?? '#1f2430'} /></label>
-            <label>Color de fondo<input name="backdrop" type="color" defaultValue={p?.backdrop ?? '#23262c'} /></label>
+            <label>Color del dibujo (si no hay foto)<input name="color" type="color" defaultValue={p?.color ?? '#1f2430'} /></label>
           </div>
           <h2>Tallas y unidades</h2>
           <SizeRows initial={sizes.map(({ size, stock }) => ({ size, stock }))} />

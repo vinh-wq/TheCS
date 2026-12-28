@@ -19,7 +19,6 @@ const productForm = z.object({
   price: z.string().trim().regex(/^\d{1,5}(\.\d{1,2})?$/, 'Escribe el precio así: 39.00'),
   badge: z.string().trim().max(30),
   color: hex,
-  backdrop: hex,
   imageUrl: z.union([z.literal(''), z.url({ protocol: /^https$/ })], 'La foto debe ser un enlace https.'),
 });
 

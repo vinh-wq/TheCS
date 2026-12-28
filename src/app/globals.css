@@ -13,7 +13,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 /* La marca no usa cursivas en ningún texto */
 em, i, cite, address, dfn { font-style: normal; }
-html { scroll-behavior: smooth; color-scheme: dark; background: var(--bg); }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; color-scheme: dark; background: var(--bg); }
 body { background: var(--bg); color: var(--cream); font: 400 1.0625rem/1.55 var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
 a { color: inherit; text-decoration: none; }
@@ -43,7 +43,7 @@ h3 { font-size: 1.35rem; }
 .stack > fieldset { display: grid; gap: 1rem; }
 
 /* Cabecera */
-.top { display: flex; align-items: center; gap: .75rem 2rem; flex-wrap: wrap; padding: .9rem var(--pad); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); display: flex; align-items: center; gap: .75rem 2rem; flex-wrap: wrap; padding: .9rem var(--pad); border-bottom: 1px solid var(--line); }
 .mark { font: 400 1.7rem/1 var(--title); }
 .top nav { display: flex; gap: 1.5rem; }
 .top nav.me { margin-left: auto; }
@@ -52,16 +52,20 @@ h3 { font-size: 1.35rem; }
 .foot { display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--soft); }
 
 /* Portada */
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; background: var(--panel); }
-.hero__t { padding: clamp(2rem, 5vw, 4.5rem) var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
-.hero h1 { font-size: clamp(3.5rem, 8.6vw, 8.4rem); line-height: .95; letter-spacing: -.015em; }
-.hero p { font-size: 1.15rem; max-width: 26rem; }
-.hero__g { display: grid; grid-template-columns: 1fr 1fr; }
-.hero__g .garment { aspect-ratio: 1; height: 100%; width: 100%; }
-.garment { display: grid; place-items: center; aspect-ratio: 5 / 6; overflow: hidden; }
-.garment svg { width: 78%; height: 86%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.hero { padding: clamp(2rem, 4vw, 3.5rem) var(--pad) clamp(1rem, 3vw, 2rem); }
+.hero h1 { font-size: clamp(3.4rem, 7.6vw, 9rem); line-height: .98; letter-spacing: -.015em; }
+.hero .split { align-items: center; margin-top: 1.25rem; }
+.hero p { font-size: 1.15rem; }
+
+/* Prendas: sin foto se dibujan; con .hang cuelgan de la barra */
+.garment { display: grid; place-items: center; aspect-ratio: 1; }
+.garment svg { width: 100%; height: 100%; overflow: visible; }
 .garment img { width: 100%; height: 100%; object-fit: cover; }
-a:hover > .garment svg { transform: translateY(-3%) rotate(-2deg); }
+.hang { aspect-ratio: 200 / 216; width: 84%; margin-inline: auto; }
+.hang img { height: calc(100% - 1.25rem); margin-top: 1.25rem; }
+.hang g { transform-origin: 100px 0; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+a:hover > .hang g { transform: rotate(4deg); }
+.garment .h { fill: none; stroke: #b9b4a8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .garment .f { fill: var(--c); stroke: var(--s); stroke-width: 1.6; stroke-linejoin: round; }
 .garment .d { fill: rgb(0 0 0 / .45); stroke: var(--s); stroke-width: 1.6; }
 .garment .l { fill: none; stroke: var(--s); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -75,18 +79,24 @@ a:hover > .garment svg { transform: translateY(-3%) rotate(-2deg); }
 .tools { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.75rem 0 2rem; }
 .search { display: flex; gap: .5rem; }
 .search input { width: 13rem; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.25rem 1rem; }
-.item h3 { font: 500 1.15rem/1.25 var(--font-sans), sans-serif; letter-spacing: 0; word-spacing: 0; margin-top: .8rem; }
-.item .split { margin-top: .2rem; }
+/* La barra de cada fila sigue hasta el borde aunque la fila no esté completa */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 3.25rem; margin-top: 2.5rem; padding-top: 1rem; overflow-x: clip; }
+.item { position: relative; text-align: center; }
+.item::before, .pdp__g::before { content: ''; position: absolute; top: -2px; left: 0; width: 100vw; height: 4px; background: var(--gold); border-radius: 2px; }
+.item a { position: relative; display: block; }
+.item h3 { font: 500 1.15rem/1.25 var(--font-sans), sans-serif; letter-spacing: 0; word-spacing: 0; margin-top: 1rem; padding-inline: .5rem; }
+.item .hint { display: block; }
 .item b, .price { color: var(--gold-hi); }
 .item b { font-weight: 600; }
-.about { border-top: 1px solid var(--line); padding: clamp(3.5rem, 9vw, 8rem) var(--pad); }
-.about p { font: 400 clamp(1.9rem, 4.2vw, 3.6rem)/1.12 var(--title); max-width: 22ch; text-wrap: balance; max-width: 60rem; }
+.about { border-top: 1px solid var(--line); padding: clamp(3rem, 7vw, 6rem) var(--pad); display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.75rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.about h2 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); }
+.about p { font-size: 1.15rem; margin-bottom: 1.5rem; max-width: 30rem; }
 
 /* Producto */
 .pdp { display: grid; grid-template-columns: 1.2fr 1fr; }
-.pdp > .garment { aspect-ratio: auto; min-height: 36rem; }
-.pdp > .garment svg { max-height: 34rem; }
+.pdp__g { position: relative; overflow-x: clip; margin: 2.5rem 0 3rem var(--pad); }
+.pdp__g::before { top: -2px; }
+.pdp__g .hang { width: min(84%, 34rem); position: relative; }
 .pdp__i { padding: clamp(2rem, 5vw, 4.5rem) var(--pad); display: grid; gap: 1.25rem; align-content: start; }
 .price { font-size: 1.5rem; font-weight: 600; }
 .sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.25rem; }
@@ -149,16 +159,21 @@ th, td { padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); whit
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: 1fr 1fr; }
-  .hero, .pdp, .two, .adm { grid-template-columns: minmax(0, 1fr); }
-  .pdp > .garment { min-height: 0; aspect-ratio: 1; }
+  .top { column-gap: 1.25rem; }
+  .top nav { gap: 1rem; }
+  .pdp, .two, .adm, .about { grid-template-columns: minmax(0, 1fr); }
+  .pdp__g { margin: 2rem var(--pad) 0; }
+  .pdp__g .hang { width: min(84%, 22rem); }
   .adm { min-height: 0; }
   .adm > nav { flex-direction: row; gap: 1.25rem; overflow-x: auto; padding-block: .6rem; }
 }
-@media (max-width: 600px) {
+@media (max-width: 720px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
   .top nav:not(.me) { order: 3; width: 100%; overflow-x: auto; gap: 1.25rem; }
-  .top nav { gap: 1rem; }
-  .mark { font-size: 1.45rem; }
+  .top { gap: .3rem 1rem; padding-block: .6rem; }
+  .top nav { gap: .9rem; }
+  .top a:not(.mark) { padding-block: .1rem; }
+  .mark { font-size: clamp(1.1rem, 5.6vw, 1.45rem); }
   .search, .search input { width: 100%; }
   .lines li { grid-template-columns: 4.5rem 1fr auto; gap: .75rem; }
 }

@@ -1,5 +1,5 @@
 /** Dibujo de la prenda. Se usa mientras el producto no tenga foto. */
-type P = { name: string; category: string; color: string; backdrop: string; imageUrl?: string | null };
+type P = { name: string; category: string; color: string; imageUrl?: string | null };
 
 function Shape({ category, cargo }: { category: string; cargo: boolean }) {
   switch (category) {
@@ -55,22 +55,39 @@ function Shape({ category, cargo }: { category: string; cargo: boolean }) {
   }
 }
 
+/** Gancho del que cuelga cada prenda. La barra es el borde superior del contenedor, en y = 0. */
+function Hanger({ category }: { category: string }) {
+  if (category === 'tenis') return <path className="h" d="M100-3 90 101M100-3l11 118" />;
+  if (category === 'accesorios') return <path className="h" d="M100-3v68" />;
+  return (
+    <>
+      <path className="h" d="M93 3c-1-12 15-12 14-1 0 8-7 8-7 16v10" />
+      {category === 'pantalones'
+        ? <path className="h" d="M62 28h76M70 24v16M130 24v16" />
+        : category !== 'sudaderas' && <path className="h" d="M58 58 100 28l42 30" />}
+    </>
+  );
+}
+
 /** Costuras oscuras sobre telas claras y claras sobre telas oscuras. */
 function seam(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return r * 0.3 + g * 0.59 + b * 0.11 > 110 ? 'rgb(0 0 0 / .5)' : 'rgb(255 255 255 / .42)';
+  return r * 0.3 + g * 0.59 + b * 0.11 > 110 ? 'rgb(0 0 0 / .5)' : 'rgb(255 255 255 / .5)';
 }
 
-export function Garment({ p, eager }: { p: P; eager?: boolean }) {
+export function Garment({ p, eager, hang }: { p: P; eager?: boolean; hang?: boolean }) {
   return (
-    <div className="garment" style={{ background: p.backdrop }}>
+    <div className={hang ? 'garment hang' : 'garment'}>
       {p.imageUrl ? (
         // Las fotos pueden venir de cualquier dominio, por eso no se usa next/image
         // eslint-disable-next-line @next/next/no-img-element
         <img src={p.imageUrl} alt={p.name} loading={eager ? 'eager' : 'lazy'} />
       ) : (
-        <svg viewBox="0 0 200 240" role="img" aria-label={`Dibujo de ${p.name}`} style={{ '--c': p.color, '--s': seam(p.color) } as React.CSSProperties}>
-          <Shape category={p.category} cargo={/cargo/i.test(p.name)} />
+        <svg viewBox={hang ? '0 0 200 216' : '0 20 200 200'} role="img" aria-label={`Dibujo de ${p.name}`} style={{ '--c': p.color, '--s': seam(p.color) } as React.CSSProperties}>
+          <g>
+            {hang && <Hanger category={p.category} />}
+            <Shape category={p.category} cargo={/cargo/i.test(p.name)} />
+          </g>
         </svg>
       )}
     </div>

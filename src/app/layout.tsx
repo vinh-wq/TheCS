@@ -27,9 +27,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <nav aria-label="Principal">
             <Link href="/tienda">Catálogo</Link>
             <Link href="/#nosotros">Nosotros</Link>
+            {user?.role === 'admin' && <Link href="/admin">Administrar</Link>}
           </nav>
           <nav className="me" aria-label="Tu cuenta">
-            {user?.role === 'admin' && <Link href="/admin">Administrar</Link>}
             {user ? <Link href="/cuenta">Mi cuenta</Link> : <Link href="/entrar">Entrar</Link>}
             <Link href="/carrito">Carrito ({count})</Link>
           </nav>
