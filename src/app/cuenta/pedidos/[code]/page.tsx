@@ -18,7 +18,7 @@ export default async function MyOrder({ params }: { params: Promise<{ code: stri
   return (
     <div className="wrap">
       <Link className="link" href="/cuenta">Mi cuenta</Link>
-      <h1 style={{ marginTop: '.75rem' }}>Pedido {o.code}</h1>
+      <h1 style={{ marginTop: '.75rem' }}>Pedido <span className="code">{o.code}</span></h1>
       <p className="row" style={{ marginTop: '.9rem' }}><StatusTag o={o} /><span>{date(o.createdAt)}</span></p>
       <div className="two">
         <OrderDetail o={o} />

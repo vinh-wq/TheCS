@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Rokkitt } from 'next/font/google';
+import { Jost, Gloock } from 'next/font/google';
 import Link from 'next/link';
 import { getUser } from '@/lib/auth';
 import { readCart } from '@/lib/cart';
 import { BRAND, whatsapp } from '@/lib/config';
 import './globals.css';
 
-const sans = Archivo({ subsets: ['latin'], variable: '--font-sans' });
-const slab = Rokkitt({ subsets: ['latin'], variable: '--font-slab' });
+const sans = Jost({ subsets: ['latin'], variable: '--font-sans' });
+const title = Gloock({ weight: '400', subsets: ['latin'], variable: '--font-title' });
 
 export const metadata: Metadata = {
   title: { default: `${BRAND}: ropa urbana`, template: `%s | ${BRAND}` },
@@ -20,7 +20,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const count = cart.reduce((n, l) => n + l[1], 0);
   const wa = whatsapp('Hola, quisiera información sobre sus productos.');
   return (
-    <html lang="es-SV" className={`${sans.variable} ${slab.variable}`}>
+    <html lang="es-SV" className={`${sans.variable} ${title.variable}`}>
       <body>
         <header className="top">
           <Link href="/" className="mark">The Classic Style</Link>
