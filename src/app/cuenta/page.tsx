@@ -18,7 +18,7 @@ export default async function Account() {
         <section>
           <h2>Tus pedidos</h2>
           {orders.length ? <OrdersTable orders={orders} base="/cuenta/pedidos" /> : (
-            <p className="lead">Todavía no has comprado nada. <Link className="link" href="/tienda">Ir a la tienda</Link></p>
+            <p className="lead">Todavía no has comprado nada. <Link className="link" href="/tienda">Ver catálogo</Link></p>
           )}
         </section>
         <section className="stack">

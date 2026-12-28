@@ -23,7 +23,7 @@ export default async function ProductPage({ params }: Props) {
     <section className="pdp">
       <Garment p={p} eager />
       <div className="pdp__i">
-        <Link className="link" href={`/tienda?categoria=${p.category}`}>{CATEGORIES[p.category as Category] ?? 'Tienda'}</Link>
+        <Link className="link" href={`/tienda?categoria=${p.category}`}>{CATEGORIES[p.category as Category] ?? 'Catálogo'}</Link>
         <h1>{p.name}</h1>
         <p className="price">{money(p.priceCents)}</p>
         {p.badge && <p className="hint">{p.badge}</p>}

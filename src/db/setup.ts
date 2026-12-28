@@ -8,14 +8,14 @@ export type Db = PgliteDatabase<typeof schema>;
 
 const TOPS = ['S', 'M', 'L', 'XL'];
 const seed: { p: typeof schema.product.$inferInsert; sizes: string[]; stock: number; out?: string }[] = [
-  { p: { slug: 'nocturne-hoodie', name: 'Nocturne Hoodie', category: 'sudaderas', priceCents: 8900, badge: 'Drop 01', color: '#1f2430', backdrop: '#b9d4e6' }, sizes: TOPS, stock: 10 },
-  { p: { slug: 'concrete-oversize-tee', name: 'Concrete Oversize Tee', category: 'camisetas', priceCents: 3900, badge: 'Nuevo', color: '#9a9d9b', backdrop: '#f3d36b' }, sizes: TOPS, stock: 10 },
-  { p: { slug: 'wide-leg-denim', name: 'Wide-Leg Denim', category: 'pantalones', priceCents: 9500, color: '#46658c', backdrop: '#e3e7e2' }, sizes: ['28', '30', '32', '34'], stock: 10 },
-  { p: { slug: 'coach-jacket-01', name: 'Coach Jacket 01', category: 'chaquetas', priceCents: 12900, badge: 'Edición limitada', color: '#0f3d2e', backdrop: '#cfe0cf' }, sizes: TOPS, stock: 3, out: 'XL' },
-  { p: { slug: 'court-low-sneaker', name: 'Court Low Sneaker', category: 'tenis', priceCents: 14000, badge: 'Nuevo', color: '#ffffff', backdrop: '#0f3d2e' }, sizes: ['41', '42', '43', '44'], stock: 10 },
-  { p: { slug: 'wool-cap', name: 'Wool Cap', category: 'accesorios', priceCents: 3500, color: '#7d2b2b', backdrop: '#b9d4e6' }, sizes: ['Única'], stock: 10 },
-  { p: { slug: 'heavyweight-tee-bone', name: 'Heavyweight Tee Bone', category: 'camisetas', priceCents: 4200, color: '#efeadd', backdrop: '#5b86ad' }, sizes: TOPS, stock: 10 },
-  { p: { slug: 'cargo-track-pant', name: 'Cargo Track Pant', category: 'pantalones', priceCents: 8200, badge: 'Drop 01', color: '#4c5238', backdrop: '#f3d36b' }, sizes: TOPS, stock: 10 },
+  { p: { slug: 'nocturne-hoodie', name: 'Nocturne Hoodie', category: 'sudaderas', priceCents: 8900, color: '#1f2430', backdrop: '#322b1e' }, sizes: TOPS, stock: 10 },
+  { p: { slug: 'concrete-oversize-tee', name: 'Concrete Oversize Tee', category: 'camisetas', priceCents: 3900, color: '#9a9d9b', backdrop: '#23262c' }, sizes: TOPS, stock: 10 },
+  { p: { slug: 'wide-leg-denim', name: 'Wide-Leg Denim', category: 'pantalones', priceCents: 9500, color: '#46658c', backdrop: '#2c2a26' }, sizes: ['28', '30', '32', '34'], stock: 10 },
+  { p: { slug: 'coach-jacket-01', name: 'Coach Jacket 01', category: 'chaquetas', priceCents: 12900, color: '#0f3d2e', backdrop: '#322b1e' }, sizes: TOPS, stock: 3, out: 'XL' },
+  { p: { slug: 'court-low-sneaker', name: 'Court Low Sneaker', category: 'tenis', priceCents: 14000, color: '#ffffff', backdrop: '#1b2430' }, sizes: ['41', '42', '43', '44'], stock: 10 },
+  { p: { slug: 'wool-cap', name: 'Wool Cap', category: 'accesorios', priceCents: 3500, color: '#7d2b2b', backdrop: '#2c2a26' }, sizes: ['Única'], stock: 10 },
+  { p: { slug: 'heavyweight-tee-bone', name: 'Heavyweight Tee Bone', category: 'camisetas', priceCents: 4200, color: '#efeadd', backdrop: '#1b2430' }, sizes: TOPS, stock: 10 },
+  { p: { slug: 'cargo-track-pant', name: 'Cargo Track Pant', category: 'pantalones', priceCents: 8200, color: '#4c5238', backdrop: '#23262c' }, sizes: TOPS, stock: 10 },
 ];
 
 /** Catálogo inicial y primera cuenta de administrador. Se puede ejecutar varias veces sin duplicar nada. */

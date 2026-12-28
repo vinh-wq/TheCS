@@ -11,9 +11,9 @@ const slab = Rokkitt({ subsets: ['latin'], variable: '--font-slab' });
 
 export const metadata: Metadata = {
   title: { default: `${BRAND}: ropa urbana`, template: `%s | ${BRAND}` },
-  description: 'Sudaderas, camisetas, denim, chaquetas y tenis. Drop 01 disponible.',
+  description: 'Sudaderas, camisetas, denim, chaquetas y tenis.',
 };
-export const viewport: Viewport = { themeColor: '#0f3d2e' };
+export const viewport: Viewport = { themeColor: '#08090b' };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const [user, cart] = await Promise.all([getUser(), readCart()]);
@@ -25,8 +25,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <header className="top">
           <Link href="/" className="mark">The Classic Style</Link>
           <nav aria-label="Principal">
-            <Link href="/tienda">Tienda</Link>
-            <Link href="/#drop">Drop 01</Link>
+            <Link href="/tienda">Catálogo</Link>
             <Link href="/#nosotros">Nosotros</Link>
           </nav>
           <nav className="me" aria-label="Tu cuenta">
@@ -39,7 +38,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <footer className="foot">
           <span>© {new Date().getFullYear()} {BRAND}</span>
           <span className="row">
-            <Link className="link" href="/tienda">Tienda</Link>
+            <Link className="link" href="/tienda">Catálogo</Link>
             {wa && <a className="link" href={wa} target="_blank" rel="noopener">WhatsApp</a>}
           </span>
         </footer>

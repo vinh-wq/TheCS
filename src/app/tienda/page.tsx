@@ -4,7 +4,7 @@ import { ProductCard } from '@/components/product-card';
 import { listProducts } from '@/lib/catalog';
 import { CATEGORIES } from '@/lib/config';
 
-export const metadata: Metadata = { title: 'Tienda' };
+export const metadata: Metadata = { title: 'Catálogo' };
 
 export default async function Shop({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
@@ -13,7 +13,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
   const products = await listProducts({ category, q });
   return (
     <div className="wrap">
-      <h1>Tienda</h1>
+      <h1>Catálogo</h1>
       <div className="tools">
         <nav className="cats" aria-label="Categorías">
           <Link href="/tienda" aria-current={category ? undefined : 'page'}>Todo</Link>

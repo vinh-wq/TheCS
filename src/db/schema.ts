@@ -71,7 +71,7 @@ export const product = pgTable('product', {
   priceCents: integer('price_cents').notNull(),
   badge: text('badge').notNull().default(''),
   color: text('color').notNull().default('#1f2430'),
-  backdrop: text('backdrop').notNull().default('#b9d4e6'),
+  backdrop: text('backdrop').notNull().default('#23262c'),
   imageUrl: text('image_url'),
   active: boolean('active').notNull().default(true),
   createdAt: created(),

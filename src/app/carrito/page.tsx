@@ -14,7 +14,7 @@ export default async function Cart() {
       <div className="wrap">
         <h1>Tu carrito está vacío</h1>
         <p className="lead">Cuando añadas una prenda aparecerá aquí.</p>
-        <p style={{ marginTop: '1.5rem' }}><Link className="btn" href="/tienda">Ir a la tienda</Link></p>
+        <p style={{ marginTop: '1.5rem' }}><Link className="btn" href="/tienda">Ver catálogo</Link></p>
       </div>
     );
   }

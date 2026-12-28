@@ -38,17 +38,17 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
             <label>Precio en dólares<input name="price" required inputMode="decimal" placeholder="39.00" defaultValue={p ? (p.priceCents / 100).toFixed(2) : ''} /></label>
           </div>
           <div className="pair">
-            <label>Etiqueta (opcional)<input name="badge" maxLength={30} placeholder="Nuevo" defaultValue={p?.badge} /></label>
+            <label>Etiqueta (opcional)<input name="badge" maxLength={30} defaultValue={p?.badge} /></label>
             <label>Enlace a la foto (opcional)<input name="imageUrl" type="url" placeholder="https://" defaultValue={p?.imageUrl ?? ''} /></label>
           </div>
           <div className="pair">
             <label>Color de la prenda<input name="color" type="color" defaultValue={p?.color ?? '#1f2430'} /></label>
-            <label>Color de fondo<input name="backdrop" type="color" defaultValue={p?.backdrop ?? '#b9d4e6'} /></label>
+            <label>Color de fondo<input name="backdrop" type="color" defaultValue={p?.backdrop ?? '#23262c'} /></label>
           </div>
           <h2>Tallas y unidades</h2>
           <SizeRows initial={sizes.map(({ size, stock }) => ({ size, stock }))} />
           <p className="hint">Deja una talla en blanco para quitarla.</p>
-          <label className="check"><input name="active" type="checkbox" defaultChecked={p?.active ?? true} />Visible en la tienda</label>
+          <label className="check"><input name="active" type="checkbox" defaultChecked={p?.active ?? true} />Visible en el catálogo</label>
         </ActionForm>
         {p && <Garment p={p} />}
       </div>
