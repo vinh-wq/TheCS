@@ -5,18 +5,30 @@ import { APIError } from 'better-auth/api';
 import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { after } from 'next/server';
 import { cache } from 'react';
 import { getDb } from '@/db';
 import * as schema from '@/db/schema';
 import type { Db } from '@/db/setup';
+import { sendReset, sendWelcome } from './mail';
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+const site = (process.env.BETTER_AUTH_URL || (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000')).replace(/\/$/, '');
 
 const create = (db: Db) =>
   betterAuth({
     database: drizzleAdapter(db, { provider: 'pg', schema }),
     baseURL: process.env.BETTER_AUTH_URL || (vercelUrl ? `https://${vercelUrl}` : undefined),
-    emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: 8,
+      resetPasswordTokenExpiresIn: 60 * 60,
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, token }) => sendReset(user, site, token),
+    },
+    // Los correos salen después de responder: no hacen esperar ni delatan si una cuenta existe
+    advanced: { backgroundTasks: { handler: (task) => after(() => task) } },
     user: {
       additionalFields: {
         // input: false impide que alguien se asigne el rol al registrarse
@@ -26,6 +38,7 @@ const create = (db: Db) =>
       },
     },
     databaseHooks: {
+      user: { create: { after: async (u) => after(() => sendWelcome(u, site)) } },
       session: {
         create: {
           before: async (s) => {

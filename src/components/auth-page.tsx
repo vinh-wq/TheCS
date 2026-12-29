@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/auth';
-import { AuthForm } from './forms';
+import { AuthPanel } from './auth-panel';
+import { Garment } from './garment';
 
 export type AuthProps = { searchParams: Promise<{ next?: string | string[] }> };
 
@@ -13,18 +13,17 @@ function safeNext(n: unknown) {
 export async function AuthPage({ mode, searchParams }: AuthProps & { mode: 'entrar' | 'registro' }) {
   const next = safeNext((await searchParams).next);
   if (await getUser()) redirect(next);
-  const other = mode === 'entrar' ? 'registro' : 'entrar';
+  return <AuthShell><AuthPanel initial={mode} next={next} /></AuthShell>;
+}
+
+/** Marco común de entrar, crear cuenta y recuperar contraseña. */
+export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="wrap">
-      <div className="narrow stack">
-        <h1>{mode === 'entrar' ? 'Entrar' : 'Crear cuenta'}</h1>
-        <p>{mode === 'entrar' ? 'Entra para comprar y ver tus pedidos.' : 'Tus compras quedarán guardadas en tu cuenta.'}</p>
-        <AuthForm mode={mode} next={next} />
-        <p>
-          {mode === 'entrar' ? '¿Aún no tienes cuenta? ' : '¿Ya tienes cuenta? '}
-          <Link className="link" href={`/${other}?next=${encodeURIComponent(next)}`}>{mode === 'entrar' ? 'Crear cuenta' : 'Entrar'}</Link>
-        </p>
+    <section className="auth">
+      <div className="auth__g" aria-hidden="true">
+        {['chaquetas', 'sudaderas'].map((c) => <Garment key={c} p={{ name: '', category: c }} eager hang />)}
       </div>
-    </div>
+      <div className="auth__f stack">{children}</div>
+    </section>
   );
 }

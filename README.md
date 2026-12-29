@@ -39,3 +39,7 @@ La migración `drizzle/0002_catalogo_beta.sql` carga 41 prendas de muestra. Las 
 - Cada foto propia tiene dos tamaños: `nombre-1.webp` (960 × 1200) y `nombre-1-s.webp` (480 × 600).
 - En el panel se suben hasta 10 fotos por prenda; la primera es la portada. Se reducen, se guardan en la tabla `photo` de la base de datos y se sirven en `/fotos/`. Las que ningún producto usa se borran solas un día después, al guardar cualquier producto.
 - Cuando estén los productos reales, cambia `CATALOG_BETA` a `false` en `src/lib/config.ts` para quitar el aviso.
+
+## Correos
+
+La tienda envía la bienvenida al registrarse y el enlace para recuperar la contraseña. Usa SMTP: con Gmail bastan `SMTP_USER` (la dirección) y `SMTP_PASS` (una contraseña de aplicación, no la normal). Sin esas variables, en producción no sale ningún correo y `/recuperar` lo avisa; en desarrollo se guardan en `.data/correos`.

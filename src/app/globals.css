@@ -131,6 +131,25 @@ a:hover > .hang img { transform: rotate(4deg); }
 .sizes input:focus-visible + span { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
 .sizes input:disabled + span { color: var(--edge); border-color: var(--line); text-decoration: line-through; }
 
+/* Acceso */
+.auth { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 70vh; }
+.auth__g { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-content: start; padding: 0 0 2rem; margin-top: 3.5rem; }
+.auth__g::before { content: ''; position: absolute; top: -2px; left: 0; right: 0; height: 4px; background: var(--gold); }
+.auth__g .garment { position: relative; }
+.auth__f { padding: clamp(2rem, 4vw, 3.5rem) var(--pad) 4rem; align-content: start; gap: 1.25rem; max-width: 34rem; width: 100%; margin-inline: auto; }
+.auth__f h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.auth__f .btn { width: 100%; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--edge); border-radius: 4px; overflow: hidden; }
+.tabs button { min-height: 3rem; font-weight: 600; }
+.tabs button:hover { background: var(--panel); }
+.tabs [aria-pressed=true] { background: var(--gold); color: var(--bg); }
+.tabs button:focus-visible { outline-offset: -4px; }
+.pass > div + div { position: relative; margin-top: .35rem; }
+.pass input { padding-right: 5.5rem !important; }
+.pass div button { position: absolute; inset: 0 0 0 auto; padding: 0 .9rem; color: var(--soft); font-size: .95rem; }
+.pass div button:hover { color: var(--cream); }
+.pass .hint { margin-top: .35rem; }
+
 /* Formularios */
 label { font-weight: 600; font-size: .95rem; }
 .stack label input:not([type=checkbox]), .stack label select, .stack label textarea { margin-top: .35rem; }
@@ -204,6 +223,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   .rack { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.5rem; }
   .top { column-gap: 1.25rem; }
   .top nav { gap: 1rem; }
+  .auth { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .auth__g { display: none; }
   .pdp, .two, .adm, .about { grid-template-columns: minmax(0, 1fr); }
   .gal { grid-template-columns: minmax(0, 1fr); padding: 0; }
   .gal__m, .gal__n { grid-column: 1; grid-row: auto; }

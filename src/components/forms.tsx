@@ -31,39 +31,6 @@ export function ActionForm({ action, submit, children, className, tone, confirm 
   );
 }
 
-export function AuthForm({ mode, next }: { mode: 'entrar' | 'registro'; next: string }) {
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const email = String(f.get('email')).trim();
-    const password = String(f.get('password'));
-    setBusy(true);
-    setError('');
-    const { error } = mode === 'entrar'
-      ? await authClient.signIn.email({ email, password })
-      : await authClient.signUp.email({ email, password, name: String(f.get('name')).trim() });
-    if (error) {
-      setError(authError(error));
-      setBusy(false);
-      return;
-    }
-    // Carga completa para que la cabecera refleje la sesión nueva
-    window.location.assign(next);
-  }
-  return (
-    <form onSubmit={onSubmit} className="stack">
-      {mode === 'registro' && <label>Nombre<input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>}
-      <label>Correo<input name="email" type="email" required autoComplete="email" /></label>
-      <label>Contraseña<input name="password" type="password" required minLength={mode === 'registro' ? 8 : 1} maxLength={128} autoComplete={mode === 'registro' ? 'new-password' : 'current-password'} aria-describedby={mode === 'registro' ? 'pw' : undefined} /></label>
-      {mode === 'registro' && <p id="pw" className="hint">Mínimo 8 caracteres.</p>}
-      <button className="btn" disabled={busy}>{busy ? 'Un momento…' : mode === 'entrar' ? 'Entrar' : 'Crear cuenta'}</button>
-      {error && <p className="msg bad" role="alert">{error}</p>}
-    </form>
-  );
-}
-
 export function PasswordForm() {
   const [msg, setMsg] = useState<FormState>({});
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

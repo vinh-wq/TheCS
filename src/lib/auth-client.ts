@@ -4,11 +4,12 @@ export const authClient = createAuthClient();
 
 const messages: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: 'El correo o la contraseña no coinciden.',
-  USER_ALREADY_EXISTS: 'Ya hay una cuenta con ese correo. Prueba a entrar.',
-  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'Ya hay una cuenta con ese correo. Prueba a entrar.',
+  USER_ALREADY_EXISTS: 'Ya tienes una cuenta con ese correo. Escribe tu contraseña para entrar.',
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'Ya tienes una cuenta con ese correo. Escribe tu contraseña para entrar.',
   INVALID_EMAIL: 'Revisa el correo, no parece válido.',
   INVALID_PASSWORD: 'La contraseña actual no es correcta.',
   PASSWORD_TOO_SHORT: 'La contraseña debe tener al menos 8 caracteres.',
+  INVALID_TOKEN: 'El enlace venció o ya se usó. Pide uno nuevo.',
   ACCOUNT_BLOCKED: 'Esta cuenta está bloqueada. Escríbenos para revisarla.',
 };
 
