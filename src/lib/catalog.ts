@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, asc, eq, ilike, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, sql } from 'drizzle-orm';
 import { getDb, product, variant } from '@/db';
 
 const stock = sql<number>`coalesce(sum(${variant.stock}), 0)`.mapWith(Number);
@@ -16,7 +16,7 @@ export async function listProducts({ category, q, all }: { category?: string; q?
       q ? ilike(product.name, `%${q.replace(/[\\%_]/g, '\\$&')}%`) : undefined,
     ))
     .groupBy(product.id)
-    .orderBy(asc(product.id));
+    .orderBy(desc(product.active), asc(product.id));
 }
 
 export async function sizesOf(productId: number) {

@@ -17,6 +17,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
   const p = isNew ? null : await findProduct(Number(id));
   if (!isNew && !p) notFound();
   const sizes = p ? await sizesOf(p.id) : ['S', 'M', 'L', 'XL'].map((size) => ({ size, stock: 0 }));
+  const photos = p?.imageUrl ? [p.imageUrl, ...p.photos] : [];
   return (
     <>
       <Link className="link" href="/admin/productos">Productos</Link>
@@ -37,16 +38,15 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
             </label>
             <label>Precio en dólares<input name="price" required inputMode="decimal" placeholder="39.00" defaultValue={p ? (p.priceCents / 100).toFixed(2) : ''} /></label>
           </div>
-          <div className="pair">
-            <label>Etiqueta (opcional)<input name="badge" maxLength={30} defaultValue={p?.badge} /></label>
-            <label>Enlace a la foto (opcional)<input name="imageUrl" type="url" placeholder="https://" defaultValue={p?.imageUrl ?? ''} /></label>
-          </div>
+          <label>Etiqueta (opcional)<input name="badge" maxLength={30} defaultValue={p?.badge} /></label>
+          <label>Fotos: un enlace por línea<textarea name="photos" rows={5} placeholder="https://" defaultValue={photos.join('\n')} /></label>
+          <p className="hint">La primera es la portada. Puedes poner hasta 10.</p>
           <h2>Tallas y unidades</h2>
           <SizeRows initial={sizes.map(({ size, stock }) => ({ size, stock }))} />
           <p className="hint">Deja una talla en blanco para quitarla.</p>
           <label className="check"><input name="active" type="checkbox" defaultChecked={p?.active ?? true} />Visible en el catálogo</label>
         </ActionForm>
-        {p && <Garment p={p} />}
+        {p && (photos.length ? <div className="shots">{photos.map((src) => <Garment key={src} p={{ ...p, imageUrl: src }} />)}</div> : <Garment p={p} />)}
       </div>
     </>
   );

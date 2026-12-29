@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Jost, Gloock } from 'next/font/google';
 import Link from 'next/link';
 import { getUser } from '@/lib/auth';
-import { readCart } from '@/lib/cart';
+import { cartDetails } from '@/lib/cart';
 import { BRAND, whatsapp } from '@/lib/config';
 import './globals.css';
 
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#08090b' };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const [user, cart] = await Promise.all([getUser(), readCart()]);
-  const count = cart.reduce((n, l) => n + l[1], 0);
+  const [user, cart] = await Promise.all([getUser(), cartDetails()]);
+  const count = cart.items.reduce((n, i) => n + i.qty, 0);
   const wa = whatsapp('Hola, quisiera información sobre sus productos.');
   return (
     <html lang="es-SV" className={`${sans.variable} ${title.variable}`}>

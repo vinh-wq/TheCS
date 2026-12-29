@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import { bigint, boolean, index, integer, pgEnum, pgTable, text, timestamp, unique } from 'drizzle-orm/pg-core';
 
 const created = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow();
@@ -72,7 +73,9 @@ export const product = pgTable('product', {
   badge: text('badge').notNull().default(''),
   color: text('color').notNull().default('#1f2430'),
   backdrop: text('backdrop').notNull().default('#23262c'),
+  // Portada y resto de fotos, en el orden en que se muestran
   imageUrl: text('image_url'),
+  photos: text('photos').array().notNull().default(sql`'{}'::text[]`),
   active: boolean('active').notNull().default(true),
   createdAt: created(),
 });

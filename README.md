@@ -31,3 +31,11 @@ Los botones de pago son una simulación: `approveTestPayment` en `src/lib/orders
 2. En `payTest` (`src/app/actions.ts`), pide un token a `https://id.wompi.sv/connect/token`, crea un `EnlacePago` con el código y el total del pedido, y redirige a `urlEnlace`.
 3. Añade una ruta para el webhook. Valida la cabecera `wompi_hash` (HMAC-SHA256 del cuerpo sin modificar, con el API Secret), comprueba el importe y marca el pedido como pagado solo desde ahí.
 4. Elimina `approveTestPayment`.
+
+## Catálogo beta
+
+La migración `drizzle/0002_catalogo_beta.sql` carga 41 prendas de muestra. Las fotos (`public/catalogo`, y `public/prendas` para el menú) vienen de Unsplash y Pexels, con licencia gratuita para uso comercial. Los precios y las existencias son inventados.
+
+- Cada foto propia tiene dos tamaños: `nombre-1.webp` (960 × 1200) y `nombre-1-s.webp` (480 × 600).
+- Desde el panel se pueden usar hasta 10 fotos por prenda, con un enlace por línea. La primera es la portada.
+- Cuando estén los productos reales, cambia `CATALOG_BETA` a `false` en `src/lib/config.ts` para quitar el aviso.

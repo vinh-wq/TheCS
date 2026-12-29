@@ -17,7 +17,11 @@ const productForm = z.object({
   category: z.enum(Object.keys(CATEGORIES) as [Category, ...Category[]], 'Elige una categoría.'),
   price: z.string().trim().regex(/^\d{1,5}(\.\d{1,2})?$/, 'Escribe el precio así: 39.00'),
   badge: z.string().trim().max(30),
-  imageUrl: z.union([z.literal(''), z.url({ protocol: /^https$/ })], 'La foto debe ser un enlace https.'),
+  photos: z.string().transform((s) => s.split(/\s+/).filter(Boolean)).pipe(
+    z.array(z.union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/catalogo\/[a-z0-9-]+\.webp$/)], 'Cada foto debe ser un enlace https, uno por línea.'))
+      .max(10, 'Puedes poner hasta 10 fotos.')
+      .refine((l) => new Set(l).size === l.length, 'Hay una foto repetida.'),
+  ),
 });
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
@@ -31,8 +35,8 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
   if (new Set(sizes.map((s) => s.size)).size !== sizes.length) return { error: 'Hay una talla repetida.' };
   if (sizes.some((s) => s.size.length > 20 || !Number.isInteger(s.stock) || s.stock < 0 || s.stock > 100000)) return { error: 'Revisa las tallas y unidades.' };
 
-  const { price, imageUrl, ...rest } = parsed.data;
-  const values = { ...rest, imageUrl: imageUrl || null, priceCents: Math.round(Number(price) * 100), active: form.get('active') === 'on' };
+  const { price, photos: [cover, ...photos], ...rest } = parsed.data;
+  const values = { ...rest, imageUrl: cover ?? null, photos, priceCents: Math.round(Number(price) * 100), active: form.get('active') === 'on' };
   const id = Number(form.get('id')) || null;
   const db = await getDb();
   const [clash] = await db.select({ id: product.id }).from(product).where(eq(product.slug, values.slug));

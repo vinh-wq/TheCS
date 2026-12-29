@@ -1,5 +1,11 @@
 export const BRAND = 'The Classic Style';
 
+/** Muestra el aviso de catálogo de muestra. Cámbialo a false cuando estén los productos reales. */
+export const CATALOG_BETA = true;
+
+/** Versión pequeña de las fotos guardadas en public/catalogo; las de otros sitios se usan tal cual. */
+export const smallPhoto = (url: string) => (/^\/catalogo\/.+\.webp$/.test(url) ? url.replace(/\.webp$/, '-s.webp') : url);
+
 export const CATEGORIES = {
   sudaderas: 'Sudaderas',
   camisetas: 'Camisetas',
