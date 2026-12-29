@@ -10,7 +10,6 @@ import { requireAdmin } from '@/lib/auth';
 import { CATEGORIES, STATUS, type Category, type Status } from '@/lib/config';
 import { moveOrder, ShopError } from '@/lib/orders';
 
-const hex = z.string().regex(/^#[0-9a-f]{6}$/i, 'Elige un color válido.');
 const productForm = z.object({
   name: z.string().trim().min(2, 'Escribe el nombre.').max(100),
   slug: z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'La dirección solo admite minúsculas, números y guiones.').max(100),
@@ -18,7 +17,6 @@ const productForm = z.object({
   category: z.enum(Object.keys(CATEGORIES) as [Category, ...Category[]], 'Elige una categoría.'),
   price: z.string().trim().regex(/^\d{1,5}(\.\d{1,2})?$/, 'Escribe el precio así: 39.00'),
   badge: z.string().trim().max(30),
-  color: hex,
   imageUrl: z.union([z.literal(''), z.url({ protocol: /^https$/ })], 'La foto debe ser un enlace https.'),
 });
 

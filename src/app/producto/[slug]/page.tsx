@@ -21,7 +21,7 @@ export default async function ProductPage({ params }: Props) {
   const wa = whatsapp(`Hola, me interesa ${p.name} (${money(p.priceCents)}). ¿Me dan más información?`);
   return (
     <section className="pdp">
-      <div className="pdp__g"><Garment p={p} eager hang /></div>
+      <div className="pdp__g"><Garment p={p} eager hang />{!p.imageUrl && <p className="hint">Foto de referencia</p>}</div>
       <div className="pdp__i">
         <Link className="link" href={`/tienda?categoria=${p.category}`}>{CATEGORIES[p.category as Category] ?? 'Catálogo'}</Link>
         <h1>{p.name}</h1>

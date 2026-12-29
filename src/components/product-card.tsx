@@ -11,6 +11,7 @@ export function ProductCard({ p, stock, eager }: { p: typeof product.$inferSelec
         <h3>{p.name}</h3>
         <b>{money(p.priceCents)}</b>
         {(stock < 1 || p.badge) && <span className="hint">{stock < 1 ? 'Agotado' : p.badge}</span>}
+        {!p.imageUrl && <span className="hint">Foto de referencia</span>}
       </Link>
     </li>
   );

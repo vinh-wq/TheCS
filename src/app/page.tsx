@@ -1,11 +1,8 @@
 import Link from 'next/link';
-import { connection } from 'next/server';
-import { ProductCard } from '@/components/product-card';
-import { listProducts } from '@/lib/catalog';
+import { Garment } from '@/components/garment';
+import { CATEGORIES } from '@/lib/config';
 
-export default async function Home() {
-  await connection(); // el catálogo se lee en cada visita, nunca al compilar
-  const products = await listProducts();
+export default function Home() {
   return (
     <>
       <section className="hero">
@@ -14,22 +11,17 @@ export default async function Home() {
           <p>Ropa urbana hecha con criterio. Menos ruido, más presencia.</p>
           <Link className="btn" href="/tienda">Ver catálogo</Link>
         </div>
-        <ul className="grid">
-          {products.slice(0, 4).map((x) => <ProductCard key={x.product.id} p={x.product} stock={x.stock} eager />)}
+        <ul className="grid rack">
+          {(Object.keys(CATEGORIES) as (keyof typeof CATEGORIES)[]).map((k) => (
+            <li key={k} className="item">
+              <Link href={`/tienda?categoria=${k}`}>
+                <Garment p={{ name: CATEGORIES[k], category: k }} eager hang />
+                <h2>{CATEGORIES[k]}</h2>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
-
-      {products.length > 4 && (
-        <section className="wrap">
-          <div className="split">
-            <h2>Lo esencial, bien hecho</h2>
-            <Link className="link" href="/tienda">Ver todo el catálogo</Link>
-          </div>
-          <ul className="grid">
-            {products.slice(4, 12).map((x) => <ProductCard key={x.product.id} p={x.product} stock={x.stock} />)}
-          </ul>
-        </section>
-      )}
 
       <section className="about" id="nosotros">
         <h2>Ropa urbana para vestir bien todos los días.</h2>

@@ -57,19 +57,16 @@ h3 { font-size: 1.35rem; }
 .hero .split { align-items: center; margin-top: 1.25rem; }
 .hero p { font-size: 1.15rem; }
 
-/* Prendas: sin foto se dibujan; con .hang cuelgan de la barra */
-.garment { display: grid; place-items: center; aspect-ratio: 1; }
-.garment svg { width: 100%; height: 100%; overflow: visible; }
-.garment img { width: 100%; height: 100%; object-fit: cover; }
+/* Prendas: con .hang cuelgan de la barra; .ref es la foto de categoría, que trae su propio gancho */
+.garment { aspect-ratio: 1; }
+.garment img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.garment.ref img { object-fit: contain; }
 .hang { aspect-ratio: 200 / 216; width: 84%; margin-inline: auto; }
-.hang img { height: calc(100% - 1.25rem); margin-top: 1.25rem; }
-.hang g { transform-origin: 100px 0; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
-a:hover > .hang g { transform: rotate(4deg); }
-.garment .h { fill: none; stroke: #b9b4a8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.garment .f { fill: var(--c); stroke: var(--s); stroke-width: 1.6; stroke-linejoin: round; }
-.garment .d { fill: rgb(0 0 0 / .45); stroke: var(--s); stroke-width: 1.6; }
-.garment .l { fill: none; stroke: var(--s); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.garment .w { fill: #f4f2ea; stroke: rgb(0 0 0 / .45); stroke-width: 1.4; }
+.hang img { height: calc(100% - 1.25rem); margin-top: 1.25rem; transform-origin: 50% -1.25rem; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+/* La imagen mide 800 x 896 y la barra pasa por y = 32 */
+.hang.ref { aspect-ratio: 800 / 864; width: 100%; }
+.hang.ref img { height: auto; margin-top: -4%; transform-origin: 50% 3.57%; }
+a:hover > .hang img { transform: rotate(4deg); }
 
 /* Catálogo */
 .cats { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -84,8 +81,10 @@ a:hover > .hang g { transform: rotate(4deg); }
 .item { position: relative; text-align: center; }
 .item::before, .pdp__g::before { content: ''; position: absolute; top: -2px; left: 0; width: 100vw; height: 4px; background: var(--gold); border-radius: 2px; }
 .item a { position: relative; display: block; }
-.item h3 { font: 500 1.15rem/1.25 var(--font-sans), sans-serif; letter-spacing: 0; word-spacing: 0; margin-top: 1rem; padding-inline: .5rem; }
+.item h3, .item h2 { font: 500 1.15rem/1.25 var(--font-sans), sans-serif; letter-spacing: 0; word-spacing: 0; margin-top: 1rem; padding-inline: .5rem; }
 .item .hint { display: block; }
+.rack { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.rack .hang { width: 116%; margin-inline: -8%; }
 .item b, .price { color: var(--gold-hi); }
 .item b { font-weight: 600; }
 .about { border-top: 1px solid var(--line); padding: clamp(3rem, 7vw, 6rem) var(--pad); display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.75rem clamp(2rem, 6vw, 6rem); align-items: end; }
@@ -96,7 +95,8 @@ a:hover > .hang g { transform: rotate(4deg); }
 .pdp { display: grid; grid-template-columns: 1.2fr 1fr; }
 .pdp__g { position: relative; overflow-x: clip; margin: 2.5rem 0 3rem var(--pad); }
 .pdp__g::before { top: -2px; }
-.pdp__g .hang { width: min(84%, 34rem); position: relative; }
+.pdp__g .hang { width: min(92%, 34rem); position: relative; }
+.pdp__g .hint { text-align: center; }
 .pdp__i { padding: clamp(2rem, 5vw, 4.5rem) var(--pad); display: grid; gap: 1.25rem; align-content: start; }
 .price { font-size: 1.5rem; font-weight: 600; }
 .sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.25rem; }
@@ -159,6 +159,7 @@ th, td { padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); whit
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 900px) {
+  .rack { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.5rem; }
   .top { column-gap: 1.25rem; }
   .top nav { gap: 1rem; }
   .pdp, .two, .adm, .about { grid-template-columns: minmax(0, 1fr); }
@@ -168,7 +169,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   .adm > nav { flex-direction: row; gap: 1.25rem; overflow-x: auto; padding-block: .6rem; }
 }
 @media (max-width: 720px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .grid, .rack { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
   .top nav:not(.me) { order: 3; width: 100%; overflow-x: auto; gap: 1.25rem; }
   .top { gap: .3rem 1rem; padding-block: .6rem; }
   .top nav { gap: .9rem; }

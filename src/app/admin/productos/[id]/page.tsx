@@ -41,9 +41,6 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
             <label>Etiqueta (opcional)<input name="badge" maxLength={30} defaultValue={p?.badge} /></label>
             <label>Enlace a la foto (opcional)<input name="imageUrl" type="url" placeholder="https://" defaultValue={p?.imageUrl ?? ''} /></label>
           </div>
-          <div className="pair">
-            <label>Color del dibujo (si no hay foto)<input name="color" type="color" defaultValue={p?.color ?? '#1f2430'} /></label>
-          </div>
           <h2>Tallas y unidades</h2>
           <SizeRows initial={sizes.map(({ size, stock }) => ({ size, stock }))} />
           <p className="hint">Deja una talla en blanco para quitarla.</p>
