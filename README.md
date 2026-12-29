@@ -37,5 +37,5 @@ Los botones de pago son una simulación: `approveTestPayment` en `src/lib/orders
 La migración `drizzle/0002_catalogo_beta.sql` carga 41 prendas de muestra. Las fotos (`public/catalogo`, y `public/prendas` para el menú) vienen de Unsplash y Pexels, con licencia gratuita para uso comercial. Los precios y las existencias son inventados.
 
 - Cada foto propia tiene dos tamaños: `nombre-1.webp` (960 × 1200) y `nombre-1-s.webp` (480 × 600).
-- Desde el panel se pueden usar hasta 10 fotos por prenda, con un enlace por línea. La primera es la portada.
+- En el panel se suben hasta 10 fotos por prenda; la primera es la portada. Se reducen, se guardan en la tabla `photo` de la base de datos y se sirven en `/fotos/`. Las que ningún producto usa se borran solas un día después, al guardar cualquier producto.
 - Cuando estén los productos reales, cambia `CATALOG_BETA` a `false` en `src/lib/config.ts` para quitar el aviso.

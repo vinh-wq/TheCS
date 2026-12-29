@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { bigint, boolean, index, integer, pgEnum, pgTable, text, timestamp, unique } from 'drizzle-orm/pg-core';
+import { bigint, boolean, customType, index, integer, pgEnum, pgTable, text, timestamp, unique } from 'drizzle-orm/pg-core';
 
 const created = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow();
 const updated = () => timestamp('updated_at', { withTimezone: true }).notNull().defaultNow();
@@ -77,6 +77,16 @@ export const product = pgTable('product', {
   imageUrl: text('image_url'),
   photos: text('photos').array().notNull().default(sql`'{}'::text[]`),
   active: boolean('active').notNull().default(true),
+  createdAt: created(),
+});
+
+const bytea = customType<{ data: Buffer; driverData: Uint8Array }>({ dataType: () => 'bytea' });
+
+/** Fotos subidas desde el panel, ya reducidas. Se sirven en /fotos/<id>.webp */
+export const photo = pgTable('photo', {
+  id: text('id').primaryKey(),
+  full: bytea('full').notNull(),
+  small: bytea('small').notNull(),
   createdAt: created(),
 });
 

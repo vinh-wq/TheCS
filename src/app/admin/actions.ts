@@ -1,13 +1,13 @@
 'use server';
 
-import { and, eq, notInArray } from 'drizzle-orm';
+import { and, eq, notInArray, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { getDb, product, session, user, variant } from '@/db';
+import { getDb, photo, product, session, user, variant } from '@/db';
 import type { FormState } from '@/app/actions';
 import { requireAdmin } from '@/lib/auth';
-import { CATEGORIES, STATUS, type Category, type Status } from '@/lib/config';
+import { CATEGORIES, MAX_PHOTOS, STATUS, type Category, type Status } from '@/lib/config';
 import { moveOrder, ShopError } from '@/lib/orders';
 
 const productForm = z.object({
@@ -18,14 +18,15 @@ const productForm = z.object({
   price: z.string().trim().regex(/^\d{1,5}(\.\d{1,2})?$/, 'Escribe el precio así: 39.00'),
   badge: z.string().trim().max(30),
   photos: z.string().transform((s) => s.split(/\s+/).filter(Boolean)).pipe(
-    z.array(z.union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/catalogo\/[a-z0-9-]+\.webp$/)], 'Cada foto debe ser un enlace https, uno por línea.'))
-      .max(10, 'Puedes poner hasta 10 fotos.')
+    z.array(z.union([z.url({ protocol: /^https$/ }), z.string().regex(/^\/(catalogo|fotos)\/[a-z0-9-]+\.webp$/)], 'Hay una foto con un enlace no válido. Debe empezar por https://'))
+      .max(MAX_PHOTOS, `Puedes poner hasta ${MAX_PHOTOS} fotos.`)
       .refine((l) => new Set(l).size === l.length, 'Hay una foto repetida.'),
   ),
 });
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
+  if (form.has('uploading')) return { error: 'Espera a que terminen de subir las fotos.' };
   const parsed = productForm.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
@@ -51,6 +52,9 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
       await tx.insert(variant).values({ ...s, productId: row.id }).onConflictDoUpdate({ target: [variant.productId, variant.size], set: { stock: s.stock } });
     }
   });
+  // Borra las fotos subidas hace más de un día que ningún producto usa
+  await db.delete(photo).where(sql`${photo.createdAt} < now() - interval '1 day' and not exists (
+    select 1 from ${product} where ${product.imageUrl} = '/fotos/' || ${photo.id} || '.webp' or '/fotos/' || ${photo.id} || '.webp' = any(${product.photos}))`);
   revalidatePath('/', 'layout');
   redirect('/admin/productos');
 }
